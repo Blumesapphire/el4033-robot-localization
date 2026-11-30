@@ -1,0 +1,3 @@
+name: S4_low_observability
+landmarks: [[0, 0], [10, 10]]
+dropout_prob: 0.3

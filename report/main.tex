@@ -1,0 +1,36 @@
+% EL4033 Robotics project report. Owner: E (integration). MAX 10 PAGES incl. references.
+% Compile on Overleaf (IEEEtran is built in) or locally: latexmk -pdf main.tex
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{cite}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{Mobile Robot Localization under Landmark Occlusion and NLOS Measurements:\\
+Extended Kalman Filter vs.\ KalmanNet}
+
+\author{%
+  Member A (NIM),~Member B (NIM),~Member C (NIM),~Member D (NIM),~Member E (NIM)\\
+  EL4033 Robotics, Institut Teknologi Bandung, Group <number>}
+
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_problem_formulation}
+\input{sections/03_methods_classical}
+\input{sections/04_methods_dl}
+\input{sections/05_analysis}
+\input{sections/06_experiments}
+\input{sections/07_discussion}
+\input{sections/08_conclusion}
+\input{sections/09_contribution}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

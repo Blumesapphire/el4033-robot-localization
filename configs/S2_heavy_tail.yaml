@@ -1,0 +1,6 @@
+name: S2_heavy_tail
+# Measurement outliers. Nominal (Gaussian) sigmas are still what the filter is told.
+noise:
+  distribution: mixture
+  outlier_prob: 0.1
+  outlier_scale: 10.0   # outlier std = outlier_scale * sigma

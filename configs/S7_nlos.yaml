@@ -1,0 +1,12 @@
+name: S7_nlos
+# Same obstacles as S6, but some blocked landmarks are still "measured" via reflection
+# with a positive range bias (non-zero-mean, non-Gaussian error).
+obstacles:
+  - {type: circle, center: [3, 5], radius: 1.0}
+  - {type: circle, center: [7, 5], radius: 1.0}
+  - {type: rect, min: [4.5, 7.5], max: [5.5, 9.5]}
+max_range: 8.0
+nlos:
+  enabled: true
+  prob_reflected: 0.5     # blocked landmark measured via reflection with this probability
+  bias_range: [0.3, 1.5]  # m, uniform positive bias added to the range

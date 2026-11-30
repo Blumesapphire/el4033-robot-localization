@@ -1,0 +1,2 @@
+name: S0_nominal
+# Gaussian noise, filter knows the true Q/R. EKF should be near-optimal (sanity check).

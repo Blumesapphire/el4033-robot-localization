@@ -1,0 +1,7 @@
+name: S1_wrong_cov
+# Filter is told the wrong noise levels.
+filter_noise:
+  sigma_v: 0.02
+  sigma_w: 0.01
+  sigma_r: 0.30
+  sigma_b: 0.05

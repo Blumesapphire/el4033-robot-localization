@@ -1,0 +1,5 @@
+name: S3_param_mismatch
+# True wheel radius/wheelbase differ from the nominal values used to compute u.
+robot:
+  wheel_radius: 0.053   # +6%
+  wheelbase: 0.28       # -7%

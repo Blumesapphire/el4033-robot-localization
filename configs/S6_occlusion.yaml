@@ -1,0 +1,7 @@
+name: S6_occlusion
+# Obstacles block line of sight; robot follows collision-free waypoints (no active avoidance).
+obstacles:
+  - {type: circle, center: [3, 5], radius: 1.0}
+  - {type: circle, center: [7, 5], radius: 1.0}
+  - {type: rect, min: [4.5, 7.5], max: [5.5, 9.5]}
+max_range: 8.0

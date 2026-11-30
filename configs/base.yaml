@@ -1,0 +1,27 @@
+# Base settings shared by all scenarios. Owner: A. Scenario files override these keys.
+dt: 0.1                # s
+T: 200                 # steps per trajectory
+n_train: 1000
+n_val: 200
+n_test: 200
+
+robot:
+  wheel_radius: 0.05   # m  (true value)
+  wheelbase: 0.30      # m  (true value)
+  nominal_wheel_radius: 0.05   # what the estimator assumes (differs in S3)
+  nominal_wheelbase: 0.30
+
+noise:                 # TRUE noise used by the simulator
+  sigma_v: 0.05        # m/s
+  sigma_w: 0.03        # rad/s
+  sigma_r: 0.10        # m
+  sigma_b: 0.02        # rad
+  distribution: gaussian        # gaussian | student_t | mixture
+filter_noise: same_as_true      # NOMINAL noise written to meta (differs in S1)
+
+landmarks: [[0, 0], [10, 0], [10, 10], [0, 10], [5, -2], [5, 12]]
+obstacles: []          # e.g. [{type: circle, center: [5, 5], radius: 1.0}]
+max_range: null        # m, null = unlimited
+dropout_prob: 0.0      # random measurement loss per landmark per step
+nlos: {enabled: false}
+P0_std: [0.2, 0.2, 0.05]
