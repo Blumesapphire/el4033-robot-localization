@@ -35,11 +35,11 @@ PyTorch is only needed for `kalmannet/` and `baselines/`. For a GPU build see ht
 ## Quick start
 
 ```bash
-# 1. data (mock data until the simulator is released)
-python -m common.mock_data --out data/mock
+# 1. data
+python -m sim.generate --all --seed 0      # or quick: add --small (20/5/5 trajectories)
 
 # 2. evaluate every available estimator
-python -m eval.run_experiment --data data/mock/test.npz
+python -m eval.run_experiment --data data/S0/test.npz
 ```
 
 Estimators that are not implemented yet are listed as `skipped`.
@@ -49,7 +49,7 @@ Estimators that are not implemented yet are listed as `skipped`.
 > To be completed at the code freeze (20 Dec).
 
 ```bash
-python -m sim.generate --config configs/S0_nominal.yaml --out data/S0 --seed 0   # for S0..S7
+python -m sim.generate --all --seed 0          # data/S0 ... data/S5 (S6-S7 after sim/world.py), about 1 min
 python -m kalmannet.train --data data/S0 --seed 0 --out checkpoints/kalmannet_S0_seed0.pt
 python -m eval.run_experiment --data data/S0/test.npz
 ```
