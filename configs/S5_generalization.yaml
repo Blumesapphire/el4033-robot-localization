@@ -2,4 +2,5 @@ name: S5_generalization
 # TEST-ONLY scenario: evaluate models trained on S0 on unseen trajectories and landmark layout.
 test_only: true
 landmarks: [[-2, 3], [12, 1], [8, 13], [1, 9], [6, 6]]
-trajectory_style: figure_eight   # different from the training trajectories
+trajectory:
+  style: figure_eight   # different from the random-waypoint training trajectories

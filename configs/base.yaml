@@ -1,9 +1,19 @@
-# Base settings shared by all scenarios. Owner: A. Scenario files override these keys.
+# Base settings shared by all scenarios. Owner: A1. Scenario files override these keys.
 dt: 0.1                # s
-T: 200                 # steps per trajectory
+T: 200                 # steps per trajectory (20 s)
 n_train: 1000
 n_val: 200
 n_test: 200
+
+area: [[0.5, 0.5], [9.5, 9.5]]   # [x_min, y_min], [x_max, y_max] (m) where waypoints are drawn
+
+trajectory:
+  style: waypoints     # waypoints | figure_eight (S5)
+  n_waypoints: 10      # enough path for T steps at v_ref
+  min_spacing: 2.0     # m, minimum distance between consecutive waypoints
+  v_ref: 0.5           # m/s, commanded forward speed
+  lookahead: 0.6       # m, switch to the next waypoint inside this radius
+  w_max: 1.0           # rad/s, turn-rate limit of the controller
 
 robot:
   wheel_radius: 0.05   # m  (true value)
@@ -12,16 +22,20 @@ robot:
   nominal_wheelbase: 0.30
 
 noise:                 # TRUE noise used by the simulator
-  sigma_v: 0.05        # m/s
-  sigma_w: 0.03        # rad/s
-  sigma_r: 0.10        # m
-  sigma_b: 0.02        # rad
-  distribution: gaussian        # gaussian | student_t | mixture
+  sigma_v: 0.05        # m/s   odometry noise on v
+  sigma_w: 0.03        # rad/s odometry noise on omega
+  sigma_r: 0.10        # m     range noise
+  sigma_b: 0.02        # rad   bearing noise
+  distribution: gaussian        # gaussian | mixture | student_t
+  outlier_prob: 0.0             # mixture only
+  outlier_scale: 10.0           # mixture only: outlier std = outlier_scale * sigma
+  student_dof: 3.0              # student_t only
 filter_noise: same_as_true      # NOMINAL noise written to meta (differs in S1)
 
 landmarks: [[0, 0], [10, 0], [10, 10], [0, 10], [5, -2], [5, 12]]
-obstacles: []          # e.g. [{type: circle, center: [5, 5], radius: 1.0}]
+obstacles: []          # e.g. [{type: circle, center: [5, 5], radius: 1.0}] (needs sim/world.py from A2)
 max_range: null        # m, null = unlimited
 dropout_prob: 0.0      # random measurement loss per landmark per step
-nlos: {enabled: false}
+nlos: {enabled: false} # needs sim/world.py from A2
 P0_std: [0.2, 0.2, 0.05]
+test_only: false
