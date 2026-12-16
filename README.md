@@ -49,7 +49,7 @@ Estimators that are not implemented yet are listed as `skipped`.
 > To be completed at the code freeze (20 Dec).
 
 ```bash
-python -m sim.generate --all --seed 0          # data/S0 ... data/S5 (S6-S7 after sim/world.py), about 1 min
+python -m sim.generate --all --seed 0          # data/S0 ... data/S7
 python -m kalmannet.train --data data/S0 --seed 0 --out checkpoints/kalmannet_S0_seed0.pt
 python -m eval.run_experiment --data data/S0/test.npz
 ```
@@ -83,7 +83,11 @@ tests/        format and model checks
 | S6 | Occlusion by obstacles |
 | S7 | Occlusion + NLOS positive range bias |
 
-The robot follows collision-free waypoints; obstacles only affect sensing.
+The robot follows collision-free waypoints; obstacles only affect sensing (`sim/world.py`).
+Occlusion is a 2-D line-of-sight test (segment vs. circle/box). In S7 each blocked, in-range landmark
+is received via reflection with probability 0.5 (independent per step), with a range bias of
+U(0.3, 1.5) m and an unchanged bearing. Such measurements have `visible_mask = True`; `nlos_mask`
+is ground truth for diagnostics only and **estimators must not use it**.
 
 ## Interfaces (all modules)
 
