@@ -8,6 +8,9 @@ REGISTRY = {
     "dead_reckoning": ("common.dead_reckoning", "DeadReckoning"),
     "ekf": ("classical.ekf", "EKF"),
     "ukf": ("classical.ukf", "UKF"),
+    "ekf_gate": ("classical.ekf", "EKFGate"),
+    "ukf_gate": ("classical.ukf", "UKFGate"),
+    "ekf_tuned": ("classical.ekf", "EKFTuned"),
     "kalmannet": ("kalmannet.model", "KalmanNetEstimator"),
     "lstm": ("baselines.lstm", "LSTMEstimator"),
 }
