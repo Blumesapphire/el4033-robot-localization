@@ -17,7 +17,9 @@ How one trajectory is made
    NOMINAL parameters, plus odometry noise (sigma_v, sigma_w).
 5. Range-bearing measurements of the true pose get measurement noise
    (gaussian, mixture or student_t); landmarks out of range, dropped out, or
-   occluded (S6-S7, via sim/world.py from A2) are NaN in z.
+   occluded (S6-S7, sim/world.py) are NaN in z. In S7 a blocked landmark may
+   still be measured through a reflection, with a positive range bias (nlos_mask).
+With obstacles, waypoints and the driven path are kept collision-free.
 """
 from __future__ import annotations
 
@@ -31,6 +33,7 @@ import yaml
 
 from common.interfaces import Observation, Trajectory, save_split
 from common.models import measurement_model, motion_model, wheel_to_unicycle, wrap_angle
+from sim import world
 
 CONFIG_DIR = Path(__file__).resolve().parents[1] / "configs"
 SPLITS = ("train", "val", "test")
@@ -68,15 +71,20 @@ def nominal_noise(cfg) -> dict:
 
 # ------------------------------------------------------------- trajectory
 def random_waypoints(cfg, rng) -> np.ndarray:
+    """Random waypoints; with obstacles, every point and leg keeps `clearance` from them."""
     (x0, y0), (x1, y1) = cfg["area"]
-    tcfg = cfg["trajectory"]
-    pts = [rng.uniform([x0, y0], [x1, y1])]
-    while len(pts) < tcfg["n_waypoints"]:
+    tcfg, obstacles = cfg["trajectory"], cfg["obstacles"]
+    pts = []
+    for _ in range(10_000):
         p = rng.uniform([x0, y0], [x1, y1])
-        if np.linalg.norm(p - pts[-1]) >= tcfg["min_spacing"]:
-            pts.append(p)
-    # TODO (A1, v2): for S6-S7 reject waypoints/segments that hit obstacles (sim/world.py, A2)
-    return np.array(pts)
+        if pts and np.linalg.norm(p - pts[-1]) < tcfg["min_spacing"]:
+            continue
+        if obstacles and not world.path_is_free([pts[-1] if pts else p, p], obstacles, tcfg["clearance"]):
+            continue
+        pts.append(p)
+        if len(pts) == tcfg["n_waypoints"]:
+            return np.array(pts)
+    raise RuntimeError("no collision-free waypoints found; check obstacles / clearance")
 
 
 def figure_eight_waypoints(cfg, rng, n=40) -> np.ndarray:
@@ -120,29 +128,33 @@ def measurement_noise(cfg, rng, shape) -> np.ndarray:
     raise ValueError(f"unknown noise distribution: {dist}")
 
 
-def visibility(cfg, x, landmarks, rng) -> np.ndarray:
+def visibility(cfg, x, landmarks, rng):
+    """(measured, nlos, bias) for one pose, each (m,).
+
+    measured: the landmark gives a measurement (line of sight, or a reflection in S7)
+    nlos:     that measurement is a reflection; bias is added to its range
+    """
     m = landmarks.shape[0]
-    vis = np.ones(m, dtype=bool)
-    if cfg["max_range"] is not None:
-        vis &= np.hypot(*(landmarks - x[:2]).T) <= cfg["max_range"]
-    if cfg["obstacles"]:
-        from sim import world  # A2
-        try:
-            vis &= world.visible_landmarks(x, landmarks, cfg["obstacles"], cfg["max_range"])
-        except NotImplementedError:
-            raise NotImplementedError("occlusion (S6-S7) needs sim/world.py from A2") from None
+    in_range = world.within_range(x, landmarks, cfg["max_range"])
+    blocked = world.occluded_landmarks(x, landmarks, cfg["obstacles"])
+    measured = in_range & ~blocked
+    nlos, bias = np.zeros(m, dtype=bool), np.zeros(m)
+    ncfg = cfg["nlos"]
+    if ncfg.get("enabled"):
+        nlos, bias = world.nlos_bias(blocked & in_range, ncfg["prob_reflected"], ncfg["bias_range"], rng)
+        measured = measured | nlos
     if cfg["dropout_prob"] > 0:
-        vis &= rng.random(m) >= cfg["dropout_prob"]
-    return vis
+        keep = rng.random(m) >= cfg["dropout_prob"]
+        measured, nlos = measured & keep, nlos & keep
+        bias = np.where(nlos, bias, 0.0)
+    return measured, nlos, bias
 
 
 # ------------------------------------------------------------- one sample
-def make_trajectory(cfg, rng) -> Trajectory:
+def drive(cfg, rng):
+    """Follow random (or figure-eight) waypoints. Returns x_true (T, 3), u_meas (T, 2)."""
     dt, T = cfg["dt"], cfg["T"]
     tcfg, rob = cfg["trajectory"], cfg["robot"]
-    L = cfg["landmarks"]
-    m = L.shape[0]
-
     wps = figure_eight_waypoints(cfg, rng) if tcfg["style"] == "figure_eight" else random_waypoints(cfg, rng)
     x_true = np.zeros((T, 3))
     d = wps[1] - wps[0]
@@ -165,14 +177,29 @@ def make_trajectory(cfg, rng) -> Trajectory:
         v_n, w_n = wheel_to_unicycle(om_l, om_r, r_n, b_n)
         u_meas[k] = [v_n + rng.normal(0, cfg["noise"]["sigma_v"]), w_n + rng.normal(0, cfg["noise"]["sigma_w"])]
 
+    return x_true, u_meas
+
+
+def make_trajectory(cfg, rng) -> Trajectory:
+    dt, T, rob = cfg["dt"], cfg["T"], cfg["robot"]
+    L = cfg["landmarks"]
+    m = L.shape[0]
+
+    for _ in range(100):
+        x_true, u_meas = drive(cfg, rng)
+        # pure pursuit cuts corners, so also check the path that was actually driven
+        if not cfg["obstacles"] or world.path_is_free(x_true[:, :2], cfg["obstacles"], rob["radius"]):
+            break
+    else:
+        raise RuntimeError("could not drive a collision-free trajectory")
+
     z = np.full((T, m, 2), np.nan)
     vis = np.zeros((T, m), dtype=bool)
     nlos = np.zeros((T, m), dtype=bool)
-    if cfg["nlos"].get("enabled"):
-        raise NotImplementedError("NLOS (S7) needs sim/world.py from A2")
     for k in range(T):
-        vis[k] = visibility(cfg, x_true[k], L, rng)
+        vis[k], nlos[k], bias = visibility(cfg, x_true[k], L, rng)
         zk = measurement_model(x_true[k], L) + measurement_noise(cfg, rng, (m, 2))
+        zk[:, 0] += bias  # NLOS: the reflected path is longer (range only)
         zk[:, 1] = wrap_angle(zk[:, 1])
         z[k, vis[k]] = zk[vis[k]]
 
@@ -222,11 +249,8 @@ def main():
     paths = sorted(CONFIG_DIR.glob("S*.yaml")) if args.all else [Path(p) for p in args.config]
     sizes = {"train": 20, "val": 5, "test": 5} if args.small else None
     for p in paths:
-        try:
-            for w in generate_scenario(p, args.out_root, args.seed, sizes):
-                print(f"wrote {w}")
-        except NotImplementedError as e:
-            print(f"skipped {p.name}: {e}")
+        for w in generate_scenario(p, args.out_root, args.seed, sizes):
+            print(f"wrote {w}")
 
 
 if __name__ == "__main__":

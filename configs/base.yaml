@@ -14,12 +14,14 @@ trajectory:
   v_ref: 0.5           # m/s, commanded forward speed
   lookahead: 0.6       # m, switch to the next waypoint inside this radius
   w_max: 1.0           # rad/s, turn-rate limit of the controller
+  clearance: 0.4       # m, waypoint legs keep this distance from obstacles (S6-S7)
 
 robot:
   wheel_radius: 0.05   # m  (true value)
   wheelbase: 0.30      # m  (true value)
   nominal_wheel_radius: 0.05   # what the estimator assumes (differs in S3)
   nominal_wheelbase: 0.30
+  radius: 0.2          # m, body radius: the driven path keeps this distance from obstacles
 
 noise:                 # TRUE noise used by the simulator
   sigma_v: 0.05        # m/s   odometry noise on v
@@ -33,9 +35,9 @@ noise:                 # TRUE noise used by the simulator
 filter_noise: same_as_true      # NOMINAL noise written to meta (differs in S1)
 
 landmarks: [[0, 0], [10, 0], [10, 10], [0, 10], [5, -2], [5, 12]]
-obstacles: []          # e.g. [{type: circle, center: [5, 5], radius: 1.0}] (needs sim/world.py from A2)
+obstacles: []          # e.g. [{type: circle, center: [5, 5], radius: 1.0}] (see sim/world.py)
 max_range: null        # m, null = unlimited
 dropout_prob: 0.0      # random measurement loss per landmark per step
-nlos: {enabled: false} # needs sim/world.py from A2
+nlos: {enabled: false} # see sim/world.py
 P0_std: [0.2, 0.2, 0.05]
 test_only: false
