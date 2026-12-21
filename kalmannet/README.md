@@ -115,3 +115,29 @@ for config in sorted(CONFIG_DIR.glob('S*.yaml')):
 python -m kalmannet.experiments --data-root data/medium --seeds 0 1 2 3 4 --epochs 5 --batch-size 32 --eval-batch-size 32 --runtime-samples 10 --out results/medium --checkpoint-dir checkpoints/medium
 python -m kalmannet.experiments --data-root data/medium --scenarios S0 S5 S7 --seeds 0 1 2 3 4 --sizes 25 100 --epochs 5 --batch-size 32 --eval-batch-size 32 --runtime-samples 10 --out results/medium_curve --checkpoint-dir checkpoints/medium_curve
 ```
+
+## Example trajectory visualization
+
+Run from the repository root after generating the test splits and obtaining
+the trained checkpoints. The script uses a held-out trajectory (index 0 by
+default), the supplied initial pose, and the same measurements for both
+estimators. It saves PNGs directly to `report/figures/`.
+
+```sh
+python -m kalmannet.plot_example --scenario S0
+python -m kalmannet.plot_example --scenario S7
+```
+
+By default it prefers `data/full/<scenario>/test.npz` and the full-training
+checkpoints in `checkpoints/final1000/` or `checkpoints/learning_curve_final/`.
+S5 uses the S0 checkpoint. Set paths explicitly for a different experiment.
+For example, to use a previously trained model with another test trajectory:
+
+```sh
+python -m kalmannet.plot_example --scenario S7 --data data/full/S7/test.npz --checkpoint checkpoints/learning_curve_final/kalmannet_S7_n1000_seed0.pt --trajectory 2 --show
+```
+
+Use `--seed` to select another checkpoint seed, `--output` to save to a
+different PNG (otherwise an existing scenario PNG is replaced), and
+`--show` to open an interactive window. The reported RMSE is for the selected
+trajectory only; use the Monte Carlo evaluation for aggregate metrics.
