@@ -146,4 +146,4 @@ Register it in `eval/registry.py`.
 | C | Afif Zalfaa Pavian Hidayat | 13223007 | KalmanNet |
 | D | Rafi Ahmad Fabiannaufal | 13223008 | Evaluation, PCRLB, results and figures |
 
-Team workflow: [CONTRIBUTING.md](CONTRIBUTING.md). Generative-AI usage: [GENAI_LOG.md](GENAI_LOG.md).
+Team workflow: [CONTRIBUTING.md](CONTRIBUTING.md). The use of generative AI is declared in the report.
