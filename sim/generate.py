@@ -1,4 +1,4 @@
-"""Dataset generator for scenarios S0-S7. Owner: A1.
+"""Dataset generator for scenarios S0-S7.
 
     python -m sim.generate --all                                  # every scenario in configs/
     python -m sim.generate --config configs/S0_nominal.yaml       # one scenario

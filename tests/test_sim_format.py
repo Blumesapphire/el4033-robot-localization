@@ -2,7 +2,7 @@
 
     DATA_DIR=data/S0 pytest tests/test_sim_format.py
 
-Owner of new scenarios (A): run this before announcing a simulator release.
+Run this before announcing a simulator release.
 """
 import os
 from pathlib import Path

@@ -1,4 +1,4 @@
-"""Metrics for the Monte Carlo evaluation. Owner: D.
+"""Metrics for the Monte Carlo evaluation.
 
 All errors use common.models.state_error, so the heading error is wrapped to [-pi, pi).
 

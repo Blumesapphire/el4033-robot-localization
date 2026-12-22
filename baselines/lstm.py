@@ -1,4 +1,4 @@
-"""End-to-end LSTM baseline (no physical model). Owner: E.
+"""End-to-end LSTM baseline (no physical model).
 
 Purpose in the report: show what is lost when the model structure is thrown away
 (compare with KalmanNet, which keeps f and h).

@@ -1,4 +1,4 @@
-"""Checks for the evaluation pipeline (eval/). Owner: D. Run: pytest tests/test_eval.py"""
+"""Checks for the evaluation pipeline (eval/). Run: pytest tests/test_eval.py"""
 import numpy as np
 
 from common.dead_reckoning import DeadReckoning

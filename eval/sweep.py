@@ -1,4 +1,4 @@
-"""Mismatch sweep for Fig. 2 (S1-S3 family). Owner: D.
+"""Mismatch sweep for Fig. 2 (S1-S3 family).
 
     # generate the sweep data (test split only) and evaluate every estimator
     python -m eval.sweep

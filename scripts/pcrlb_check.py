@@ -1,4 +1,4 @@
-"""Check that the EKF reaches (but does not beat) the PCRLB. Owner: D. Optional, for Sec. V.
+"""Check that the EKF reaches (but does not beat) the PCRLB. Optional, for Sec. V.
 
 Keeps the true paths and the visibility of a test split, redraws the odometry, measurement and
 prior noise `--repeats` times per path, runs the EKF and compares its pooled position RMSE with

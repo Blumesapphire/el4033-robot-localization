@@ -1,4 +1,4 @@
-"""Table of filter consistency (NEES) and runtime, built from results/summary.csv. Owner: D.
+"""Table of filter consistency (NEES) and runtime, built from results/summary.csv.
 
     python -m eval.tables                                   # results/summary.csv -> results/table_nees_runtime.tex
     python -m eval.tables --estimators ekf ukf ekf_gate ekf_tuned kalmannet

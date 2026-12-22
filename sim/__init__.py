@@ -1,1 +1,1 @@
-"""Simulator & environment. Owner: A."""
+"""Simulator & environment."""

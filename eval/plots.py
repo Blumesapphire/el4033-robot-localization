@@ -1,4 +1,4 @@
-"""Figures of Section V (Fig. 2, 3, 4). Owner: D.
+"""Figures of Section V (Fig. 2, 3, 4).
 
     python -m eval.plots all                 # every figure whose input exists
     python -m eval.plots fig2                # RMSE vs mismatch level   <- results/sweep/sweep.csv

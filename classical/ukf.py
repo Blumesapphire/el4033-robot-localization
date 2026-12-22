@@ -1,4 +1,4 @@
-"""Unscented Kalman Filter (scaled sigma points, additive noise). Owner: B.
+"""Unscented Kalman Filter (scaled sigma points, additive noise).
 
 Sigma points (n = 3): X_0 = x, X_+-j = x +- [sqrt((n + lambda) P)]_j, lambda = alpha^2 (n + kappa) - n.
 Weights: Wm_0 = lambda/(n+lambda), Wc_0 = Wm_0 + (1 - alpha^2 + beta), Wm_j = Wc_j = 1/(2(n+lambda)).

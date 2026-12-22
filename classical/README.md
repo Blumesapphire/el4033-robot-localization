@@ -1,4 +1,4 @@
-# classical/ — EKF, UKF and variants (owner: B)
+# classical/ — EKF, UKF and variants
 
 | Registry name | Class | Noise the filter assumes | Purpose |
 |---|---|---|---|
