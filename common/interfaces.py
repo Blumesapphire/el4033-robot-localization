@@ -1,4 +1,4 @@
-"""Data format and estimator interface. Owner: everyone (kickoff). FROZEN.
+"""Data format and estimator interface. FROZEN.
 
 Dataset layout
 --------------

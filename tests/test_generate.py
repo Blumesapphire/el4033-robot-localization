@@ -1,4 +1,4 @@
-"""Checks for the simulator (sim/generate.py). Owner: A1. Run: pytest tests/test_generate.py"""
+"""Checks for the simulator (sim/generate.py). Run: pytest tests/test_generate.py"""
 import numpy as np
 import pytest
 

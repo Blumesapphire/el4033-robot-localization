@@ -1,4 +1,4 @@
-"""Checks for the PCRLB (eval/pcrlb.py). Owner: D. Run: pytest tests/test_pcrlb.py"""
+"""Checks for the PCRLB (eval/pcrlb.py). Run: pytest tests/test_pcrlb.py"""
 import copy
 
 import numpy as np

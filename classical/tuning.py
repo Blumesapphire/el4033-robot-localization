@@ -1,4 +1,4 @@
-"""Noise identification for EKF-tuned. Owner: B.
+"""Noise identification for EKF-tuned.
 
 KalmanNet learns from the training split, so the classical filter may use the same data.
 1. identify_noise(train): the odometry and measurement noise implied by the ground truth.

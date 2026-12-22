@@ -1,4 +1,4 @@
-"""Identify and tune the noise of EKF-tuned for one scenario. Owner: B.
+"""Identify and tune the noise of EKF-tuned for one scenario.
 
     python -m classical.tune --data data/S1            # writes classical/tuned/S1.json
     python -m classical.tune --data data/S0 --max-val 50

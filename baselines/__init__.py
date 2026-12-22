@@ -1,1 +1,1 @@
-"""Black-box learned baselines. Owner: E."""
+"""Black-box learned baselines."""

@@ -1,4 +1,4 @@
-"""Runtime per step, measured in one dedicated timing pass. Owner: D.
+"""Runtime per step, measured in one dedicated timing pass.
 
     python -m eval.timing --data-root data ^
         --ckpt "kalmannet=checkpoints/final1000/kalmannet_{train}_seed{seed}.pt"

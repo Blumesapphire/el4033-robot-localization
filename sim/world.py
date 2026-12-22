@@ -1,4 +1,4 @@
-"""World geometry: obstacles, occlusion, NLOS and collision checks. Owner: A2.
+"""World geometry: obstacles, occlusion, NLOS and collision checks.
 
 Obstacles (from the YAML configs) are dicts:
     {type: circle, center: [x, y], radius: r}

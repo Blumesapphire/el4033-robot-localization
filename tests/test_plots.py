@@ -1,4 +1,4 @@
-"""Checks for the mismatch sweep and the figure script. Owner: D. Run: pytest tests/test_plots.py
+"""Checks for the mismatch sweep and the figure script. Run: pytest tests/test_plots.py
 
 The data part needs only numpy and pyyaml; the drawing tests are skipped without matplotlib.
 """

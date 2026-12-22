@@ -1,4 +1,4 @@
-# Base settings shared by all scenarios. Owner: A1. Scenario files override these keys.
+# Base settings shared by all scenarios. Scenario files override these keys.
 dt: 0.1                # s
 T: 200                 # steps per trajectory (20 s)
 n_train: 1000

@@ -1,4 +1,4 @@
-"""Checks for classical/ (EKF, UKF and variants). Owner: B. Run: pytest tests/test_classical.py"""
+"""Checks for classical/ (EKF, UKF and variants). Run: pytest tests/test_classical.py"""
 import json
 
 import numpy as np

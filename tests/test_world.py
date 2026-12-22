@@ -1,4 +1,4 @@
-"""Checks for occlusion, NLOS and collision-free paths (sim/world.py). Owner: A2."""
+"""Checks for occlusion, NLOS and collision-free paths (sim/world.py)."""
 import numpy as np
 import pytest
 

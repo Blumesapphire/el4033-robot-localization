@@ -1,6 +1,6 @@
 """System models shared by the simulator, EKF/UKF, KalmanNet and PCRLB.
 
-Owner: everyone (kickoff). FROZEN: announce changes in the group before editing.
+FROZEN: announce changes in the group before editing.
 
 State      x = [px, py, theta]            (m, m, rad)
 Control    u = [v, omega]                 (m/s, rad/s)  from wheel encoders

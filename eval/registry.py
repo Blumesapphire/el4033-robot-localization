@@ -1,5 +1,5 @@
 """Name -> estimator factory. Imports are lazy so a missing module (or missing torch)
-does not break the others. Owner: D (each owner adds their own entry)."""
+does not break the others. Each module adds its own entry."""
 from __future__ import annotations
 
 from importlib import import_module

@@ -1,4 +1,4 @@
-"""Posterior Cramer-Rao Lower Bound (PCRLB) for the position. Owner: D.
+"""Posterior Cramer-Rao Lower Bound (PCRLB) for the position.
 
 Reference: Tichavsky, Muravchik, Nehorai, "Posterior Cramer-Rao bounds for discrete-time
 nonlinear filtering", IEEE Trans. Signal Processing 46(5), 1998.

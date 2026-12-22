@@ -1,4 +1,4 @@
-"""Tests for eval/timing.py and the runtime row of eval/tables.py. Owner: D."""
+"""Tests for eval/timing.py and the runtime row of eval/tables.py."""
 import csv
 
 import numpy as np

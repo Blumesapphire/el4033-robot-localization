@@ -1,1 +1,1 @@
-"""KalmanNet (learned Kalman gain). Owner: C."""
+"""KalmanNet (learned Kalman gain)."""

@@ -1,4 +1,4 @@
-"""Extended Kalman Filter. Owner: B.
+"""Extended Kalman Filter.
 
 Per step k >= 1 (u[k] drives k-1 -> k):
     predict:  x- = f(x, u[k]);  P- = F P F^T + G Qu G^T + eps*I

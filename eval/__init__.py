@@ -1,1 +1,1 @@
-"""Evaluation pipeline, metrics, PCRLB, plots. Owner: D."""
+"""Evaluation pipeline, metrics, PCRLB, plots."""

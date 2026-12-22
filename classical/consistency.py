@@ -1,4 +1,4 @@
-"""Consistency tests (NEES / NIS) with chi-square bounds. Owner: B.
+"""Consistency tests (NEES / NIS) with chi-square bounds.
 
 NEES_k = e_k^T P_k^-1 e_k  ~ chi2(3) for a consistent filter (eval/metrics.nees gives it per step).
 Over N Monte Carlo runs, N * ANEES_k ~ chi2(3N), so the two-sided 95% region of the

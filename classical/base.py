@@ -1,4 +1,4 @@
-"""Shared predict/update loop for the EKF and UKF. Owner: B.
+"""Shared predict/update loop for the EKF and UKF.
 
 Repository conventions (common/models.py, common/interfaces.py):
     x[k] = f(x[k-1], u[k]) for k >= 1, u[0] = 0, z[k] = h(x[k]).

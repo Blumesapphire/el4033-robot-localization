@@ -1,4 +1,4 @@
-"""Monte Carlo evaluation of every estimator on scenarios S0-S7. Owner: D.
+"""Monte Carlo evaluation of every estimator on scenarios S0-S7.
 
 Usage
 -----
@@ -49,8 +49,8 @@ Outputs (results/ is git-ignored)
         pos_err (S, N, T) m, head_err (S, N, T) rad, nees (S, N, T) or absent,
         n_visible (N, T), n_nlos (N, T), seeds (S,)   [S = 1 for deterministic estimators]
 
-PCRLB (eval/pcrlb.py, owner A2)
--------------------------------
+PCRLB (eval/pcrlb.py)
+---------------------
 If eval.pcrlb.pcrlb is implemented, it is called once per scenario as
     bound = pcrlb(trajectories, scenario="S0_nominal")
 and must return an array (T,) with the lower bound on the position RMSE at every step,
