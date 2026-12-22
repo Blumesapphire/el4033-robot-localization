@@ -42,5 +42,5 @@ E menyatukan di `main.tex`. Batas **10 halaman termasuk referensi**.
 
 ## Penggunaan AI
 
-Setiap kali memakai ChatGPT, Claude, Copilot, dan sejenisnya, **catat di `GENAI_LOG.md`**.
-Deklarasi yang tidak lengkap = skor dipotong 50%.
+Penggunaan ChatGPT, Claude, Copilot, dan sejenisnya dideklarasikan di laporan, pada bagian *Declaration of Generative AI Use*.
+Deklarasi yang tidak lengkap membuat skor dipotong 50%.
