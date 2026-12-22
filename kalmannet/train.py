@@ -56,8 +56,8 @@ def epoch(model, loader, landmarks, dt, optimizer, device, heading_weight, clip)
                 optimizer.zero_grad(set_to_none=True)
             pred = model(u, z, mask, x0, landmarks, dt)
             err = state_difference(pred, truth)
-            # Include all timestamps in metrics, as eval.metrics does; t=0
-            # has no learnable correction, so its loss is a constant.
+            # Include all timestamps, including the learnable correction
+            # of the noisy initial prior at t=0 in the revised model.
             pos = err[..., :2].square().sum(-1)
             hdg = err[..., 2].square()
             loss = (pos + heading_weight * hdg).mean()
@@ -93,7 +93,8 @@ def train(data, out, seed=0, epochs=30, batch_size=32, lr=1e-3, hidden_size=48,
     val_data = load_split_arrays(Path(data) / "val.npz")
     train_loader = make_loader(train_data, batch_size, subset=subset, shuffle=True, seed=seed)
     val_loader = make_loader(val_data, batch_size)
-    cfg = {"hidden_size": hidden_size, "embedding_size": embedding_size}
+    cfg = {"hidden_size": hidden_size, "embedding_size": embedding_size,
+           "update_at_zero": True}
     model = KalmanNet(**cfg).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
     landmarks = [torch.as_tensor(d["landmarks"], dtype=torch.float32, device=device)

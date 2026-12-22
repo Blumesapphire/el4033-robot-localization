@@ -127,6 +127,8 @@ def main():
     ap.add_argument("--scenarios", nargs="+", default=["S0","S1","S2","S3","S4","S5","S6","S7"])
     ap.add_argument("--seeds", type=int, nargs="+", default=[0,1,2,3,4])
     ap.add_argument("--sizes", type=int, nargs="+", help="Nested learning-curve training subsets")
+    ap.add_argument("--reuse-full-dir", type=Path,
+                    help="For size 1000, reuse validated revised full-training checkpoints")
     ap.add_argument("--epochs", type=int, default=30)
     ap.add_argument("--batch-size", type=int, default=32)
     ap.add_argument("--lr", type=float, default=1e-3)
@@ -143,6 +145,8 @@ def main():
     ap.add_argument("--train-on-s0", action="store_true",
                     help="Train on nominal data and transfer unchanged to every test scenario")
     a = ap.parse_args()
+    if a.reuse_full_dir is not None and (not a.sizes or 1000 not in a.sizes or a.tune_lr):
+        ap.error("--reuse-full-dir requires --sizes including 1000, without --tune-lr")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     data = Path(a.data_root)
@@ -177,8 +181,28 @@ def main():
                 if key not in completed:
                     suffix = f"_n{size}" if size is not None else ""
                     ck = ckpts / f"kalmannet_{source}{suffix}_seed{seed}.pt"
-                    fit = train(data/source, ck, seed=seed, subset=size,
-                                **{**defaults, "lr": lrs[source]})
+                    if a.reuse_full_dir is not None and size == 1000:
+                        ck = a.reuse_full_dir / f"kalmannet_{source}_seed{seed}.pt"
+                        if not ck.is_file() or not ck.with_suffix(".json").is_file():
+                            raise FileNotFoundError(f"Missing full checkpoint or metadata: {ck}")
+                        fit = json.loads(ck.with_suffix(".json").read_text())
+                        payload = torch.load(ck, map_location="cpu", weights_only=True)
+                        required = {"n_train": 1000, "seed": seed, "epochs": a.epochs,
+                                    "batch_size": a.batch_size, "lr": lrs[source],
+                                    "heading_weight": a.heading_weight, "clip": 1.0,
+                                    "hidden_size": a.hidden_size, "embedding_size": a.embedding_size,
+                                    "patience": a.patience, "update_at_zero": True}
+                        mismatches = [k for k, v in required.items() if fit.get(k) != v]
+                        if Path(fit["data"]).resolve() != (data/source).resolve():
+                            mismatches.append("data")
+                        if not payload["model_config"].get("update_at_zero", False):
+                            mismatches.append("checkpoint model_config.update_at_zero")
+                        if mismatches:
+                            raise ValueError(f"{ck}: incompatible full-training settings: {mismatches}")
+                        print(f"Reusing full checkpoint: {ck}", flush=True)
+                    else:
+                        fit = train(data/source, ck, seed=seed, subset=size,
+                                    **{**defaults, "lr": lrs[source]})
                     completed[key] = (ck, fit)
                 ck, fit = completed[key]
                 rows, summary = assess(ck, data/scenario/"test.npz", scenario, source, seed,

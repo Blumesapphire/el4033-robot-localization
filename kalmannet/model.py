@@ -64,10 +64,11 @@ class KalmanNet(nn.Module):
     coordinates, then rotated into the world frame. Gain blocks are divided
     by the number of measurements; masking is exact, including zero visibility.
     """
-    def __init__(self, hidden_size=48, embedding_size=24):
+    def __init__(self, hidden_size=48, embedding_size=24, update_at_zero=True):
         super().__init__()
         self.hidden_size = hidden_size
         self.embedding_size = embedding_size
+        self.update_at_zero = bool(update_at_zero)
         # 11 features: innovation(2), observation difference(2),
         # predicted range, sin/cos predicted bearing, current/previous mask,
         # sin/cos previous-to-current bearing difference.
@@ -89,7 +90,9 @@ class KalmanNet(nn.Module):
         """Batched rollout; u(B,T,2), z(B,T,m,2), mask(B,T,m), x0(B,3).
 
         Returns (B,T,3), or (estimates, gains[B,T,3,2m]). All hidden states
-        reset per trajectory. No labels, oracle NLOS flags or Q/R are inputs.
+        reset per trajectory. The revised rollout corrects the initial
+        prior with z[0]; legacy checkpoints use the old k=1 start. No labels,
+        oracle NLOS flags or Q/R are inputs.
         """
         batch, steps, m, _ = z.shape
         if landmarks.ndim == 2:
@@ -98,15 +101,26 @@ class KalmanNet(nn.Module):
         hidden = x.new_zeros((batch, self.hidden_size))
         evolution = torch.zeros_like(x)
         correction = torch.zeros_like(x)
-        estimates = [x]
-        gains = [x.new_zeros((batch, 3, 2*m))] if return_gains else []
         # Replace NaNs before differentiable arithmetic (NaN*0 != 0).
         mask = visible_mask.bool() & torch.isfinite(z).all(-1)
         safe_z = torch.where(mask[..., None], z, torch.zeros_like(z))
-        prev_z, prev_mask = safe_z[:, 0], mask[:, 0]
+        if self.update_at_zero:
+            # x0_guess is the prior at t=0, not a posterior. There is no
+            # preceding observation or odometry increment at the first step.
+            estimates, gains = [], []
+            prev_z = torch.zeros_like(safe_z[:, 0])
+            prev_mask = torch.zeros_like(mask[:, 0])
+            start = 0
+        else:
+            # Legacy checkpoints were trained with x_hat[0] = x0_guess.
+            estimates = [x]
+            gains = [x.new_zeros((batch, 3, 2*m))] if return_gains else []
+            prev_z, prev_mask = safe_z[:, 0], mask[:, 0]
+            start = 1
 
-        for k in range(1, steps):
-            pred = motion(x, u[:, k], dt)
+        for k in range(start, steps):
+            odom = torch.zeros_like(u[:, k]) if k == 0 else u[:, k]
+            pred = x if k == 0 else motion(x, odom, dt)
             z_pred, direction, valid = relative_geometry(pred, landmarks)
             vis = mask[:, k] & valid
             pair = vis & prev_mask
@@ -130,7 +144,7 @@ class KalmanNet(nn.Module):
             dyn = torch.cat((robot_frame(evolution, x[:, 2]),
                              robot_frame(correction, x[:, 2])), -1)
             dyn = torch.asinh(dyn / x.new_tensor([0.05, 0.05, 0.05, 0.1, 0.1, 0.05]))
-            features = torch.cat((pooled, dyn, u[:, k], torch.log1p(count)), -1)
+            features = torch.cat((pooled, dyn, odom, torch.log1p(count)), -1)
             hidden = self.gru(features, hidden)
             raw = self.gain_head(torch.cat((enc, hidden[:, None, :].expand(-1, m, -1)), -1))
             local_gain = torch.tanh(raw.reshape(batch, m, 3, 2)) * self.gain_scale
@@ -141,7 +155,9 @@ class KalmanNet(nn.Module):
             increment = torch.einsum("bmij,bmj->bi", gain, nu)
             posterior = pred + increment
             posterior = torch.cat((posterior[:, :2], wrap(posterior[:, 2:3])), -1)
-            evolution = state_difference(posterior, x)
+            # At t=0 no previous posterior exists; retain the initial
+            # correction for the next step, but not a fictitious evolution.
+            evolution = torch.zeros_like(x) if k == 0 else state_difference(posterior, x)
             correction = state_difference(posterior, pred)
             x = posterior
             estimates.append(x)
@@ -168,7 +184,11 @@ class KalmanNetEstimator(Estimator):
         if self.device.type == "cpu" and threads is not None:
             torch.set_num_threads(threads)
         payload = torch.load(self.checkpoint, map_location=self.device, weights_only=True)
-        self.model = KalmanNet(**payload["model_config"]).to(self.device)
+        config = dict(payload["model_config"])
+        # Old checkpoints lack the mode flag. Preserve their original rollout
+        # rather than silently changing inference for previously reported runs.
+        config.setdefault("update_at_zero", False)
+        self.model = KalmanNet(**config).to(self.device)
         self.model.load_state_dict(payload["model_state"])
         self.model.eval()
 
