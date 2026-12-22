@@ -1,0 +1,76 @@
+family,scenario,level,param,estimator,n_traj,n_seeds,spread_over,pos_rmse_mean,pos_rmse_std,head_rmse_deg_mean,head_rmse_deg_std
+S1,S1_wrong_cov,0,filter sigma_r=0.1 sigma_v=0.05,dead_reckoning,100,0,trajectories,0.361589,0.182541,3.36537,1.83165
+S1,S1_wrong_cov,0,filter sigma_r=0.1 sigma_v=0.05,ekf,100,0,trajectories,0.0170073,0.00201254,0.261752,0.0225523
+S1,S1_wrong_cov,0,filter sigma_r=0.1 sigma_v=0.05,ukf,100,0,trajectories,0.0170021,0.00201491,0.261754,0.022586
+S1,S1_wrong_cov,0,filter sigma_r=0.1 sigma_v=0.05,ekf_gate,100,0,trajectories,0.0173117,0.00226271,0.267578,0.0248794
+S1,S1_wrong_cov,0,filter sigma_r=0.1 sigma_v=0.05,ukf_gate,100,0,trajectories,0.0173019,0.00226358,0.267576,0.0249096
+S1,S1_wrong_cov,0.5,filter sigma_r=0.173 sigma_v=0.0316,dead_reckoning,100,0,trajectories,0.361589,0.182541,3.36537,1.83165
+S1,S1_wrong_cov,0.5,filter sigma_r=0.173 sigma_v=0.0316,ekf,100,0,trajectories,0.0192946,0.00333217,0.335369,0.0433583
+S1,S1_wrong_cov,0.5,filter sigma_r=0.173 sigma_v=0.0316,ukf,100,0,trajectories,0.0192865,0.00332683,0.335366,0.0433632
+S1,S1_wrong_cov,0.5,filter sigma_r=0.173 sigma_v=0.0316,ekf_gate,100,0,trajectories,0.0194443,0.00339814,0.336095,0.0432627
+S1,S1_wrong_cov,0.5,filter sigma_r=0.173 sigma_v=0.0316,ukf_gate,100,0,trajectories,0.0194367,0.00339361,0.336091,0.0432664
+S1,S1_wrong_cov,1,filter sigma_r=0.3 sigma_v=0.02,dead_reckoning,100,0,trajectories,0.361589,0.182541,3.36537,1.83165
+S1,S1_wrong_cov,1,filter sigma_r=0.3 sigma_v=0.02,ekf,100,0,trajectories,0.025368,0.00604347,0.529157,0.104844
+S1,S1_wrong_cov,1,filter sigma_r=0.3 sigma_v=0.02,ukf,100,0,trajectories,0.0253571,0.0060351,0.529153,0.104835
+S1,S1_wrong_cov,1,filter sigma_r=0.3 sigma_v=0.02,ekf_gate,100,0,trajectories,0.025368,0.00604347,0.529157,0.104844
+S1,S1_wrong_cov,1,filter sigma_r=0.3 sigma_v=0.02,ukf_gate,100,0,trajectories,0.0253571,0.0060351,0.529153,0.104835
+S1,S1_wrong_cov,1.5,filter sigma_r=0.52 sigma_v=0.0126,dead_reckoning,100,0,trajectories,0.361589,0.182541,3.36537,1.83165
+S1,S1_wrong_cov,1.5,filter sigma_r=0.52 sigma_v=0.0126,ekf,100,0,trajectories,0.0325896,0.00859801,0.789155,0.232236
+S1,S1_wrong_cov,1.5,filter sigma_r=0.52 sigma_v=0.0126,ukf,100,0,trajectories,0.0325805,0.00859571,0.789147,0.232239
+S1,S1_wrong_cov,1.5,filter sigma_r=0.52 sigma_v=0.0126,ekf_gate,100,0,trajectories,0.0325896,0.00859801,0.789155,0.232236
+S1,S1_wrong_cov,1.5,filter sigma_r=0.52 sigma_v=0.0126,ukf_gate,100,0,trajectories,0.0325805,0.00859571,0.789147,0.232239
+S1,S1_wrong_cov,2,filter sigma_r=0.9 sigma_v=0.008,dead_reckoning,100,0,trajectories,0.361589,0.182541,3.36537,1.83165
+S1,S1_wrong_cov,2,filter sigma_r=0.9 sigma_v=0.008,ekf,100,0,trajectories,0.042509,0.0128337,0.977148,0.337578
+S1,S1_wrong_cov,2,filter sigma_r=0.9 sigma_v=0.008,ukf,100,0,trajectories,0.0425058,0.0128371,0.977137,0.337605
+S1,S1_wrong_cov,2,filter sigma_r=0.9 sigma_v=0.008,ekf_gate,100,0,trajectories,0.042509,0.0128337,0.977148,0.337578
+S1,S1_wrong_cov,2,filter sigma_r=0.9 sigma_v=0.008,ukf_gate,100,0,trajectories,0.0425058,0.0128371,0.977137,0.337605
+S2,S2_heavy_tail,0,outlier_prob=0,dead_reckoning,100,0,trajectories,0.348199,0.16585,2.9621,1.58133
+S2,S2_heavy_tail,0,outlier_prob=0,ekf,100,0,trajectories,0.0171372,0.00233848,0.260052,0.0199972
+S2,S2_heavy_tail,0,outlier_prob=0,ukf,100,0,trajectories,0.0171487,0.00232978,0.260035,0.0199788
+S2,S2_heavy_tail,0,outlier_prob=0,ekf_gate,100,0,trajectories,0.0173715,0.00254028,0.264167,0.0209683
+S2,S2_heavy_tail,0,outlier_prob=0,ukf_gate,100,0,trajectories,0.0173795,0.00253305,0.264151,0.0209542
+S2,S2_heavy_tail,0.5,outlier_prob=0.05,dead_reckoning,100,0,trajectories,0.348199,0.16585,2.9621,1.58133
+S2,S2_heavy_tail,0.5,outlier_prob=0.05,ekf,100,0,trajectories,0.0367359,0.00710679,0.511058,0.0600855
+S2,S2_heavy_tail,0.5,outlier_prob=0.05,ukf,100,0,trajectories,0.036769,0.00709815,0.511062,0.0601034
+S2,S2_heavy_tail,0.5,outlier_prob=0.05,ekf_gate,100,0,trajectories,0.0190325,0.00448527,0.272729,0.0258964
+S2,S2_heavy_tail,0.5,outlier_prob=0.05,ukf_gate,100,0,trajectories,0.018944,0.00424898,0.272596,0.0256076
+S2,S2_heavy_tail,1,outlier_prob=0.1,dead_reckoning,100,0,trajectories,0.348199,0.16585,2.9621,1.58133
+S2,S2_heavy_tail,1,outlier_prob=0.1,ekf,100,0,trajectories,0.0473823,0.00882896,0.69212,0.0710475
+S2,S2_heavy_tail,1,outlier_prob=0.1,ukf,100,0,trajectories,0.0474194,0.00884332,0.692104,0.0710686
+S2,S2_heavy_tail,1,outlier_prob=0.1,ekf_gate,100,0,trajectories,0.0194672,0.00463884,0.278522,0.0297509
+S2,S2_heavy_tail,1,outlier_prob=0.1,ukf_gate,100,0,trajectories,0.0194087,0.00447506,0.278468,0.0296158
+S2,S2_heavy_tail,1.5,outlier_prob=0.15,dead_reckoning,100,0,trajectories,0.348199,0.16585,2.9621,1.58133
+S2,S2_heavy_tail,1.5,outlier_prob=0.15,ekf,100,0,trajectories,0.0569943,0.0104038,0.830766,0.0865374
+S2,S2_heavy_tail,1.5,outlier_prob=0.15,ukf,100,0,trajectories,0.0570224,0.0104153,0.830755,0.0865739
+S2,S2_heavy_tail,1.5,outlier_prob=0.15,ekf_gate,100,0,trajectories,0.0201634,0.00475485,0.284073,0.0307201
+S2,S2_heavy_tail,1.5,outlier_prob=0.15,ukf_gate,100,0,trajectories,0.0201126,0.00462417,0.284016,0.0306054
+S2,S2_heavy_tail,2,outlier_prob=0.2,dead_reckoning,100,0,trajectories,0.348199,0.16585,2.9621,1.58133
+S2,S2_heavy_tail,2,outlier_prob=0.2,ekf,100,0,trajectories,0.065446,0.0110253,0.946908,0.0917871
+S2,S2_heavy_tail,2,outlier_prob=0.2,ukf,100,0,trajectories,0.0654748,0.0110294,0.946882,0.0918497
+S2,S2_heavy_tail,2,outlier_prob=0.2,ekf_gate,100,0,trajectories,0.0210242,0.0049645,0.293032,0.0384224
+S2,S2_heavy_tail,2,outlier_prob=0.2,ukf_gate,100,0,trajectories,0.0209471,0.0048039,0.2929,0.0382667
+S3,S3_param_mismatch,0,wheel_radius=0.05 (+0.0%) wheelbase=0.3 (+0.0%),dead_reckoning,100,0,trajectories,0.342166,0.141035,2.89302,1.42917
+S3,S3_param_mismatch,0,wheel_radius=0.05 (+0.0%) wheelbase=0.3 (+0.0%),ekf,100,0,trajectories,0.0171838,0.00250313,0.261779,0.0224265
+S3,S3_param_mismatch,0,wheel_radius=0.05 (+0.0%) wheelbase=0.3 (+0.0%),ukf,100,0,trajectories,0.0171872,0.00250276,0.261783,0.0224528
+S3,S3_param_mismatch,0,wheel_radius=0.05 (+0.0%) wheelbase=0.3 (+0.0%),ekf_gate,100,0,trajectories,0.0175483,0.00259561,0.267148,0.021702
+S3,S3_param_mismatch,0,wheel_radius=0.05 (+0.0%) wheelbase=0.3 (+0.0%),ukf_gate,100,0,trajectories,0.0175744,0.00258283,0.267238,0.0218228
+S3,S3_param_mismatch,0.5,wheel_radius=0.0515 (+3.0%) wheelbase=0.29 (-3.3%),dead_reckoning,100,0,trajectories,0.373159,0.15185,3.36015,1.61229
+S3,S3_param_mismatch,0.5,wheel_radius=0.0515 (+3.0%) wheelbase=0.29 (-3.3%),ekf,100,0,trajectories,0.0194642,0.00324935,0.266623,0.0260206
+S3,S3_param_mismatch,0.5,wheel_radius=0.0515 (+3.0%) wheelbase=0.29 (-3.3%),ukf,100,0,trajectories,0.0194691,0.00325144,0.266627,0.0260494
+S3,S3_param_mismatch,0.5,wheel_radius=0.0515 (+3.0%) wheelbase=0.29 (-3.3%),ekf_gate,100,0,trajectories,0.0200903,0.00350583,0.272745,0.0266455
+S3,S3_param_mismatch,0.5,wheel_radius=0.0515 (+3.0%) wheelbase=0.29 (-3.3%),ukf_gate,100,0,trajectories,0.0201088,0.0035063,0.272815,0.0267422
+S3,S3_param_mismatch,1,wheel_radius=0.053 (+6.0%) wheelbase=0.28 (-6.7%),dead_reckoning,100,0,trajectories,0.444442,0.166174,4.45269,2.28146
+S3,S3_param_mismatch,1,wheel_radius=0.053 (+6.0%) wheelbase=0.28 (-6.7%),ekf,100,0,trajectories,0.0248213,0.00453079,0.280457,0.0383814
+S3,S3_param_mismatch,1,wheel_radius=0.053 (+6.0%) wheelbase=0.28 (-6.7%),ukf,100,0,trajectories,0.0248264,0.00453403,0.28046,0.0384002
+S3,S3_param_mismatch,1,wheel_radius=0.053 (+6.0%) wheelbase=0.28 (-6.7%),ekf_gate,100,0,trajectories,0.0259613,0.00494194,0.289533,0.0431268
+S3,S3_param_mismatch,1,wheel_radius=0.053 (+6.0%) wheelbase=0.28 (-6.7%),ukf_gate,100,0,trajectories,0.0259766,0.00495044,0.289598,0.0431749
+S3,S3_param_mismatch,1.5,wheel_radius=0.0545 (+9.0%) wheelbase=0.27 (-10.0%),dead_reckoning,100,0,trajectories,0.537814,0.185341,5.87077,3.1728
+S3,S3_param_mismatch,1.5,wheel_radius=0.0545 (+9.0%) wheelbase=0.27 (-10.0%),ekf,100,0,trajectories,0.0315946,0.00595979,0.30355,0.0594938
+S3,S3_param_mismatch,1.5,wheel_radius=0.0545 (+9.0%) wheelbase=0.27 (-10.0%),ukf,100,0,trajectories,0.0315995,0.00596314,0.303552,0.0595037
+S3,S3_param_mismatch,1.5,wheel_radius=0.0545 (+9.0%) wheelbase=0.27 (-10.0%),ekf_gate,100,0,trajectories,0.0334881,0.00663295,0.317449,0.0689575
+S3,S3_param_mismatch,1.5,wheel_radius=0.0545 (+9.0%) wheelbase=0.27 (-10.0%),ukf_gate,100,0,trajectories,0.0335032,0.00664465,0.317514,0.0689956
+S3,S3_param_mismatch,2,wheel_radius=0.056 (+12.0%) wheelbase=0.26 (-13.3%),dead_reckoning,100,0,trajectories,0.641581,0.205435,7.50802,4.21037
+S3,S3_param_mismatch,2,wheel_radius=0.056 (+12.0%) wheelbase=0.26 (-13.3%),ekf,100,0,trajectories,0.0389498,0.00744419,0.336673,0.0887548
+S3,S3_param_mismatch,2,wheel_radius=0.056 (+12.0%) wheelbase=0.26 (-13.3%),ukf,100,0,trajectories,0.0389543,0.0074473,0.336674,0.0887593
+S3,S3_param_mismatch,2,wheel_radius=0.056 (+12.0%) wheelbase=0.26 (-13.3%),ekf_gate,100,0,trajectories,0.0417567,0.00845557,0.363139,0.1135
+S3,S3_param_mismatch,2,wheel_radius=0.056 (+12.0%) wheelbase=0.26 (-13.3%),ukf_gate,100,0,trajectories,0.0417588,0.00845977,0.363155,0.113491

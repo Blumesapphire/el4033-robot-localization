@@ -1,0 +1,9 @@
+platform: Windows-11-10.0.26300-SP0
+processor: Intel64 Family 6 Model 154 Stepping 3, GenuineIntel
+python: 3.12.0
+logical_cpus: 16
+torch: 2.2.2+cpu
+torch_threads: 1
+on_charger: yes
+battery_saver: off
+power_plan: Acer

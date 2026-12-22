@@ -1,0 +1,8 @@
+estimator,scenario,n_traj,repeats,us_per_step_median,us_per_step_min,us_per_step_max
+dead_reckoning,S0,50,7,4.90,3.60,7.15
+ekf,S0,50,7,162.68,131.27,249.00
+ukf,S0,50,7,332.81,310.43,510.81
+ekf_gate,S0,50,7,246.76,205.47,361.10
+ukf_gate,S0,50,7,414.29,368.88,766.89
+ekf_tuned,S0,50,7,157.56,138.67,196.23
+kalmannet,S0,50,7,929.84,839.72,1041.98
