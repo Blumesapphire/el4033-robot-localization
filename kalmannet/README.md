@@ -14,8 +14,14 @@ paper. Shared landmark encoding, masked mean pooling, a GRU, and a shared
 gain head handle map sizes 2 (S4), 5 (S5), and 6 (other scenarios) without
 padding or retraining for map size alone. The map is supplied at inference.
 NLOS labels are forbidden inputs. NaNs are handled before arithmetic.
-The first estimate is the supplied noisy initial pose; updates start at
-k=1 with u[k] as in the common time convention.
+Revised checkpoints correct the supplied noisy initial prior at k=0 using
+z[0] and its visibility mask. No motion is applied at k=0, and the previous
+observation mask, previous correction and state evolution are initialized to
+zero. Subsequent predictions use u[k]. New training records
+`update_at_zero=True` in the checkpoint configuration and training log.
+Older checkpoints lacking this flag retain the original k=1 rollout;
+retrain the model for a fair comparison with EKF/UKF. Initial posterior
+correction and the loss both include k=0 for the revised model.
 
 ## Reproduce from the repository root
 
