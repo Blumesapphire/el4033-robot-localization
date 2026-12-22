@@ -8,7 +8,15 @@ Per-step quantities (arrays over time, used for plots):
     nees(x_hat, P, x_true)          e^T P^-1 e                   (T,)  dimensionless
 
 Per-trajectory scalars (one number per test trajectory):
-    position_rmse, heading_rmse     RMSE over the T steps
+    position_rmse, heading_rmse     RMSE over the T steps of one trajectory
+
+Over all N test trajectories (Table III, report eq. in Sec. II-E):
+    pooled_rmse(errors)             sqrt of the mean squared error over all N trajectories
+                                    and all T steps. This is the quantity the PCRLB bounds:
+                                    E||e_k||^2 >= tr J_k^-1, so pooled RMSE >= sqrt(mean_k bound_k^2).
+                                    The average of per-trajectory RMSEs is always <= the pooled
+                                    RMSE (Jensen) and can fall below the bound without any bug.
+    sample_std(values)              standard deviation with ddof = 1 (NaN for fewer than 2 values)
 
 Consistency over N Monte Carlo runs (Bar-Shalom et al., 2001, Sec. 5.4):
     anees(nees_runs)                average NEES over the N runs at every step   (T,)
@@ -55,6 +63,17 @@ def heading_rmse(x_hat, x_true) -> float:
 
 
 # ------------------------------------------------ over N trajectories
+def pooled_rmse(errors) -> float:
+    """sqrt(mean(e^2)) over every trajectory and step. errors: (N, T) array of e_pos or e_theta."""
+    return float(np.sqrt(np.mean(np.square(errors))))
+
+
+def sample_std(values) -> float:
+    """Sample standard deviation (ddof = 1); NaN when there are fewer than 2 values."""
+    v = np.asarray(values, dtype=float).ravel()
+    return float(np.std(v, ddof=1)) if v.size > 1 else float("nan")
+
+
 def anees(nees_runs: np.ndarray) -> np.ndarray:
     """Average NEES over runs at every step. nees_runs: (N, T) -> (T,)."""
     return np.mean(nees_runs, axis=0)
